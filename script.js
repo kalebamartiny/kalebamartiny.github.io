@@ -156,11 +156,15 @@ document.addEventListener("DOMContentLoaded", () => {
         lightboxImage.classList.add("is-loading");
         lightboxImage.removeAttribute("src");
         lightboxImage.alt = "";
-        lightboxCamera.textContent = tile.dataset.camera;
-        lightboxLens.textContent = tile.dataset.lens;
-        lightboxDate.textContent = tile.dataset.date;
+        const caption = tile.dataset.caption;
+        lightboxCamera.textContent = caption || tile.dataset.camera;
+        for (const field of [lightboxLens, lightboxDate, lightbox.querySelector(".photo-lightbox-settings")]) {
+          field.style.display = caption ? "none" : "";
+        }
+        lightboxLens.textContent = tile.dataset.lens || "";
+        lightboxDate.textContent = tile.dataset.date || "";
         settingKeys.forEach((key) => {
-          lightbox.querySelector(`[data-lightbox="${key}"]`).textContent = tile.dataset[key];
+          lightbox.querySelector(`[data-lightbox="${key}"]`).textContent = tile.dataset[key] || "";
         });
         if (!lightbox.open) {
           lightbox.showModal();
@@ -170,7 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
         nextPhoto.onload = () => {
           if (loadId !== photoLoadId) return;
           lightboxImage.src = nextPhoto.src;
-          lightboxImage.alt = `Expanded photograph captured with ${tile.dataset.camera}`;
+          lightboxImage.alt = tile.querySelector("img").alt || "Expanded photograph";
           lightboxImage.classList.remove("is-loading");
         };
         nextPhoto.src = tile.dataset.full;
