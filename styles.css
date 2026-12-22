@@ -36,7 +36,8 @@ p+p,.lede+.hero-actions,.project-hero-overview{margin-top:1.15em}
 .hero-actions,.doc-controls,.meta-list{flex-wrap:wrap}
 .hero-actions{margin-top:30px;gap:14px 26px}
 .button,.open-doc,.competition-source,.card-action{display:inline-flex;align-items:center;gap:16px;font-weight:700;font-size:15px;min-height:44px}
-.button:not(.copy-email-button):after,.open-doc:after,.competition-source:after{content:"↗";font:19px Arial,sans-serif;color:var(--accent)}
+.button:not(.copy-email-button):after,.open-doc:after,.competition-source:after{content:"";width:16px;height:16px;flex:none;color:var(--accent);background:currentColor;
+ clip-path:polygon(19% 73%,67% 25%,31% 25%,31% 13%,87% 13%,87% 69%,75% 69%,75% 33%,27% 81%)}
 .button.primary{background:var(--accent);color:#09141c;padding:11px 18px;gap:26px}
 .button.primary:after{color:inherit}
 .button:after,.open-doc:after,.competition-source:after,.card-action span{transition:transform .2s}
